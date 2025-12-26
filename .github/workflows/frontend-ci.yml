@@ -1,9 +1,9 @@
 name: Frontend CI
 on:
   push:
-    branches: [name of branch]
+    branches: [staging]
   pull_request:
-    branches: [name of branch]
+    branches: [staging]
 
 jobs:
   build:
@@ -40,12 +40,12 @@ jobs:
           context: .
           file: ./Dockerfile
           push: true
-          tags: devlit/name of docker repo:iamge version of docker image
+          tags: kounnapha/boiler-dev-app:v1.0.1
 
       - name: Checkout k8s repository
         uses: actions/checkout@v3
         with:
-          repository: LIT-SOULUTION/name of k8s (repo)
+          repository: kounITV/k8s-boilerplate-dev
           ref: staging
           token: ${{ secrets.K8S_REPO_TOKEN }}
           path: k8srepo
@@ -54,12 +54,12 @@ jobs:
         run: |
           echo "Checking path..."
           ls -la k8srepo
-          echo "Listing k8srepo/path k8s..."
-          ls -la k8srepo/path k8s || echo " Path not found"
+          echo "Listing k8srepo/kounITV/k8s-boilerplate-dev..."
+          ls -la k8srepo/kounITV/k8s-boilerplate-dev || echo " Path not found"
 
       - name: Update image tag in manifest
         run: |
-          sed -i "s|image: .*|image: devlit/name of docker repo:iamge version of docker image|" k8srepo/path k8s/manifest file of k8s
+          sed -i "s|image: .*|image: kounnapha/boiler-dev-app:v1.0.1|" k8srepo/kounITV/k8s-boilerplate-dev/manifest file of k8s
 
       - name: Commit and push manifest update
         run: |
@@ -67,5 +67,5 @@ jobs:
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add path k8s/manifest file of k8s
-          git commit -m "Update backend image to iamge version of docker image"
+          git commit -m "Update backend image to v1.0.1"
           git push origin staging
